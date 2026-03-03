@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "herp-ops-mcp"
+version = "0.1.0"
+description = "MCP server for the Herp-Ops reptile care management API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    "fastmcp>=2.0.0",   # The MCP framework — makes building MCP servers easy
+    "httpx>=0.27.0",     # Modern HTTP client for calling the Herp-Ops API
+]
+
+[project.scripts]
+# This lets you run `herp-ops-mcp` from the command line after installing
+herp-ops-mcp = "server:mcp.run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
